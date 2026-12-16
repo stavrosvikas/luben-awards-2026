@@ -1,0 +1,262 @@
+@font-face{font-family:HN;src:url(../fonts/HeadingNow-VF.woff) format('woff');font-weight:100 1000;font-stretch:10% 1000%;font-display:block}
+:root{--ink:#D0D0D0;--tone:#D0D0D0;--hi:#FE0098;--gap:8px;--in:14px;/* --gap: ανάμεσα στα πλαίσια, --in: μέσα από κάθε άκρη, ίδιο αριστερά και κάτω */--r:14px;--pad:max(8px,env(safe-area-inset-left))}
+*{box-sizing:border-box;margin:0}
+html{overflow-x:clip;background:#000;color:var(--ink);-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+html.in{background:var(--tone)}
+body{font:500 17px/1.3 HN,sans-serif;font-variation-settings:'wdth' 400;min-height:100dvh;position:relative;overflow:clip}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+/* οι καμβάδες κυλάνε μαζί με τη σελίδα, αλλιώς στο κινητό τα shapes θα έμεναν ένα καρέ πίσω από τις κάρτες */
+.gl{position:absolute;left:0;top:0;width:100%;height:calc(100lvh + 320px);pointer-events:none;will-change:transform}
+#back{z-index:0}#front{z-index:3}
+.blob{position:absolute;aspect-ratio:1;pointer-events:none;visibility:hidden}
+.up{text-transform:uppercase}
+:focus-visible{outline:3px solid #fff;outline-offset:3px;border-radius:6px}
+/* panel: το μαύρο μένει κάτω από τα πίσω shapes, το περιεχόμενο πάνω τους */
+.panel{position:relative}
+.panel::before{content:'';position:absolute;inset:0;border-radius:var(--r);background:#000;z-index:-1}
+.panel>*:not(.blob){position:relative;z-index:1}
+.line{display:block;white-space:nowrap;line-height:.84;transform-origin:0 50%}
+.line.h{font-weight:860}.line.t{font-weight:240}
+.btn{display:flex;align-items:center;justify-content:center;gap:.5em;min-height:62px;padding:10px 22px;border-radius:var(--r);background:var(--ink);color:#000;font-weight:850;font-size:24px;line-height:1;font-variation-settings:'wdth' 430;text-align:center;transition:transform .15s,background .2s,opacity .2s}
+.btn:active{transform:scale(.975)}.btn[disabled]{background:#1c1c1c;color:#8d8d8d;cursor:default}
+.btn.ghost{background:#000;color:var(--ink)}
+@media(hover:hover){.btn:not([disabled]):hover{background:#fff}.btn.ghost:hover{background:#1c1c1c!important}}
+
+/* αρχική */
+.hub{width:min(100%,1320px);margin:auto;padding:0 12px 80px}
+.hero{position:relative;min-height:min(100svh,880px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;padding:36px 4px}
+.logo{width:min(100%,1040px,118svh);position:relative;z-index:1}
+.logo svg{display:block;width:100%;height:auto;fill:var(--ink)}
+.hero .btn{position:relative;z-index:4;min-width:min(100%,330px);min-height:70px;font-size:29px;background:#FE0098}
+@media(hover:hover){.hero .btn:hover{background:#FF4DB8!important}}
+.cats{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.card{position:relative;display:flex;flex-direction:column;min-height:196px;padding:16px;--r:18px}
+.card .no{font-weight:500;font-size:18px}
+.card.on{grid-column:1/-1;min-height:430px;padding:16px 16px 0}
+/* το περίγραμμα είναι κάτω από τα shapes, εκτός από την κάτω πλευρά που μένει πάντα μπροστά */
+.card.on::before,.card.on::after{border:5px solid var(--tone)}
+.card.on::after{content:'';position:absolute;inset:0;border-radius:var(--r);z-index:2;pointer-events:none;clip-path:inset(calc(100% - 22px) 0 0)}
+.card.on{margin-top:34px}
+.card.on .head{padding:6px 0 0}
+.card .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:18px}
+.card .go{font-weight:850;color:#000;background:var(--tone);padding:6px 11px 7px;border-radius:8px;line-height:1}
+.lineup{display:flex;justify-content:center;align-items:flex-end;margin:auto -16px 0;height:232px;--w:186px;clip-path:inset(-90px 5px 5px round 0 0 13px 13px)}
+.lineup img{height:100%;width:var(--w);flex:none;transform:translateY(20px);transform-origin:50% 100%;filter:var(--look);margin:0 min(-12px,calc((100% - var(--n)*var(--w))/(2*var(--n))));transition:transform .35s cubic-bezier(.2,1.3,.4,1)}
+.lineup img.mine,.lineup img.win{z-index:1;transform:translateY(20px) scale(1.08)}
+@media(hover:hover){.card.on:hover .lineup img{transform:translateY(6px) scale(1.02)}.card.on:hover .lineup img:nth-child(even){transition-delay:.06s}}
+@media(hover:none){.card.on.live .lineup img{transform:translateY(2px) scale(1.04)}.card.on.live .lineup img:nth-child(even){transition-delay:.07s}}
+.card.off{color:#8d8d8d;justify-content:space-between}
+.card.off::before{background:#101010}
+.card.off .big{font-weight:160;font-size:128px;line-height:.8;font-variation-settings:'wdth' 260;color:#5e5e5e}
+.card.off svg{width:22px;height:26px;fill:none;stroke:currentColor;stroke-width:2.4}
+.card.off .row{display:flex;justify-content:space-between;align-items:flex-end}
+
+/* κατηγορία */
+.cat{width:min(100%,1280px);min-height:100dvh;margin:auto;padding:var(--gap);padding-bottom:max(var(--gap),env(safe-area-inset-bottom));display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto 1fr auto;gap:var(--gap)}
+.bar{display:grid;column-gap:8px;/* το λογότυπο μικραίνει πρώτο, τα πλαϊνά κρατάνε πάντα τον χώρο τους */grid-template-columns:minmax(68px,1fr) minmax(0,clamp(196px,18vw,250px)) minmax(68px,1fr);align-items:center;padding:9px var(--in);font-size:19px}
+.bar .back{display:flex;align-items:center;gap:8px;min-height:48px;font-weight:760}.back svg{width:20px;height:18px;fill:none;stroke:currentColor;stroke-width:3}
+.bar .cnt{text-align:right;font-weight:300;font-size:22px}
+.mark{display:block;width:100%}.mark svg{display:block;width:100%;height:auto;fill:var(--ink)}
+.title{padding:var(--in);color:var(--ink);--fs:clamp(50px,10dvh,120px)}
+.title .line+.line{margin-top:.06em}
+.stage{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:var(--gap);padding:var(--gap);min-height:clamp(256px,100dvh - 366px,380px);border:0;min-width:0}
+.nom{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-width:0;min-height:120px;border-radius:10px;cursor:pointer}
+.nom input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer;margin:0}
+.clip{position:absolute;inset:0;border-radius:10px;overflow:hidden}
+.fill{position:absolute;inset:auto 0 0;height:calc(var(--p,0)*1%);background:var(--tone);transition:height 1.5s cubic-bezier(.16,1,.3,1)}
+.tint{z-index:1;mix-blend-mode:multiply}.done .nom::after{opacity:.62}
+.nom img{position:absolute;left:50%;bottom:0;translate:-50% 0;height:92%;max-width:none;filter:var(--look);transform-origin:50% 100%;transition:transform .35s cubic-bezier(.2,1.4,.4,1),filter .3s}
+.nom::after{content:'';position:absolute;inset:55% 0 0;border-radius:0 0 10px 10px;background:linear-gradient(transparent,#000c 70%);pointer-events:none;transition:opacity .4s}
+.nom .txt{position:relative;z-index:2;padding:0 var(--in) var(--in);pointer-events:none;color:#fff}
+.nom .name{display:block;font-weight:760;font-size:clamp(17px,4.5vw,28px);line-height:1;letter-spacing:.01em;font-variation-settings:'wdth' 350;background:var(--ink);color:#000;border-radius:7px;padding:6px 9px 7px;width:fit-content;max-width:100%;transition:background .2s}
+.nom:has(:checked) .name,.done .mine .name{background:var(--hi)}.done .mine .fill{background:var(--hi)}
+.cols3{--in:8px}.cols3 .nom:has(:checked) .br,.cols3.done .mine .br{--w:4px}
+.cols3 .name{font-size:clamp(15px,4.1vw,28px);font-variation-settings:'wdth' 270}
+/* αγκύλες: αχνές = μπορείς να τον διαλέξεις, γεμάτες = τον διάλεξες */
+.br{position:absolute;inset:0;z-index:2;pointer-events:none;transition:.22s cubic-bezier(.2,1.5,.4,1);--w:3px;--l:20px;--bc:var(--ink);opacity:.75;border-radius:4px;
+background:linear-gradient(var(--bc) 0 0) 0 0/var(--l) var(--w),linear-gradient(var(--bc) 0 0) 0 0/var(--w) var(--l),linear-gradient(var(--bc) 0 0) 0 100%/var(--l) var(--w),linear-gradient(var(--bc) 0 0) 0 100%/var(--w) var(--l),linear-gradient(var(--bc) 0 0) 100% 0/var(--l) var(--w),linear-gradient(var(--bc) 0 0) 100% 0/var(--w) var(--l),linear-gradient(var(--bc) 0 0) 100% 100%/var(--l) var(--w),linear-gradient(var(--bc) 0 0) 100% 100%/var(--w) var(--l);background-repeat:no-repeat}
+.nom:has(:checked) .br{--w:6px;--l:30px;--bc:var(--hi);opacity:1}
+@media(hover:hover){.stage:not(.done) .nom:not(:has(:checked)):hover .br{--w:5px;--l:26px;--bc:var(--hi);opacity:1}.stage:not(.done) .nom:hover img{transform:translateY(-1%) scale(1.04)}}
+/* στο άνοιγμα οι αγκύλες πάλλονται μία μία: εδώ πατάς */
+.stage:not(.done):not(.picked) .br{animation:ping .6s calc(.55s + var(--i)*.14s) 2}
+@keyframes ping{45%{--w:5px;--l:26px;--bc:var(--hi);opacity:1;transform:scale(.965)}}
+.nom:has(:focus-visible){outline:3px solid #fff;outline-offset:2px}
+.stage.picked .nom:not(:has(:checked)) img{filter:var(--look) brightness(.42)}
+.nom:has(:checked) img,.nom.mine img{transform:scale(1.06)}
+.pct{display:none;font-size:clamp(48px,min(15vw,12dvh),120px);line-height:.8;letter-spacing:-.01em;margin:0 0 var(--gap);white-space:nowrap}
+.pct small{font-size:.5em}
+.done .pct{display:block}.done .nom{cursor:default}.done .nom input{display:none}
+.done .nom:not(.mine) .br{opacity:0}.done .mine .br{--w:6px;--l:30px;--bc:var(--hi);opacity:1}
+.tag{display:none;font-size:16px;line-height:1;font-weight:850;background:#fff;color:#000;border-radius:6px;padding:5px 8px 6px;margin-bottom:var(--gap);width:fit-content}
+.done .mine .tag{display:block}
+.foot{display:grid;gap:var(--gap)}.foot.two{grid-template-columns:1fr 1fr}
+.foot .btn{background:#000;color:#8d8d8d;position:relative;z-index:4}
+.foot .btn:not([disabled]){color:var(--ink)}.foot .btn.main:not([disabled]){background:var(--hi);color:#000}
+.foot .btn.main:not([disabled]):hover{background:#fff}
+.sticky{position:sticky;bottom:max(var(--gap),env(safe-area-inset-bottom));z-index:4}
+/* το κουμπί κρατάει πάντα το δικό του χρωματιστό κενό, ακόμη κι όταν κάθεται πάνω από περιεχόμενο στο scroll */
+.sticky::before{content:'';position:absolute;z-index:-1;inset:calc(-1*var(--gap)) calc(-1*var(--gap)) -40px;background:var(--tone)}
+/* νικητής */
+.win{display:grid;gap:var(--gap)}
+.champ{min-height:430px;display:flex;flex-direction:column;justify-content:flex-end;padding:var(--in);overflow:clip;overflow-clip-margin:60px}
+.champ img{position:absolute!important;z-index:1;left:50%;bottom:0;translate:-50% 0;height:94%;filter:var(--look)}
+.champ::after{content:'';position:absolute;inset:50% 0 0;background:linear-gradient(transparent,#000d);border-radius:var(--r);z-index:1}
+.champ .txt{z-index:2;color:#fff;--fs:clamp(60px,12dvh,120px)}
+.champ .lbl{display:inline-block;background:var(--hi);color:#000;font-weight:850;font-size:21px;line-height:1;border-radius:8px;padding:7px 11px 8px;margin-bottom:var(--gap)}
+.rank{padding:6px var(--in);list-style:none}
+.rank li{display:grid;grid-template-columns:34px 1fr auto;align-items:center;gap:8px;padding:13px 0;font-size:24px;line-height:1}
+.rank li+li{border-top:1px solid #2b2b2b}.rank b{font-weight:850;text-transform:uppercase;font-variation-settings:'wdth' 260}
+.rank .n{font-weight:240;font-size:34px}.rank .v{font-weight:850}
+.lockd{display:grid;place-items:center;align-content:center;gap:22px;padding:30px;text-align:center}
+.lockd .big{font-weight:160;font-size:min(58vw,44dvh);line-height:.8;font-variation-settings:'wdth' 260}
+@keyframes in{from{opacity:0;transform:translateY(14px)}}
+/* όχι στο #app>*: θα έφτιαχνε stacking context και θα έκρυβε τα πίσω shapes */
+.panel>*:not(.blob),.hero>*:not(.blob){animation:in .35s both cubic-bezier(.2,1,.3,1)}
+/* παράθυρο κοινοποίησης */
+.sh{width:20px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2.8}
+.share{border:0;padding:0;margin:auto auto 0;width:min(100%,480px);max-width:none;background:none;color:var(--ink)}
+.share[open]{animation:up .32s cubic-bezier(.2,1.1,.3,1)}.share::backdrop{background:#000b}
+@keyframes up{from{transform:translateY(60px);opacity:0}}
+.share .box{margin:var(--gap);margin-bottom:max(var(--gap),env(safe-area-inset-bottom));padding:var(--in);border-radius:var(--r);background:#000;box-shadow:0 0 0 var(--gap) var(--tone);display:grid;gap:var(--in)}
+.share .hd{display:flex;justify-content:space-between;align-items:center}.share h2{font-weight:860;font-size:38px;line-height:1;font-variation-settings:'wdth' 480}
+.share .x{width:44px;height:44px;margin:-6px -10px -6px 0;display:grid;place-items:center}.share .x svg{width:20px;fill:none;stroke:currentColor;stroke-width:3}
+.share .apps{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap)}
+.share .apps :is(a,button){display:grid;place-items:center;min-height:56px;border-radius:10px;background:#1e1e1e;font-size:15px}
+.share .copy{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--gap)}
+.share input{min-width:0;height:52px;border:0;border-radius:10px;background:#1e1e1e;color:var(--ink);padding:0 12px;font-size:16px;text-overflow:ellipsis}
+.share .copy button{min-width:142px;padding:0 16px;border-radius:10px;background:var(--hi);color:#000;font-weight:850;font-size:20px;font-variation-settings:'wdth' 400}
+@media(hover:hover){.share .apps :is(a,button):hover{background:var(--ink);color:#000}.share .copy button:hover{background:#fff}}
+@media(min-width:600px){.share{margin:auto}}
+/* δοκιμαστική μπάρα */
+.dev{position:fixed;left:0;top:50%;translate:0 -50%;z-index:20;font:13px/1.3 system-ui;background:#fff;color:#000;border-radius:0 8px 8px 0;padding:8px 6px;max-width:270px;max-height:92dvh;overflow:auto}
+.dev:not([open]) summary{writing-mode:vertical-rl;rotate:180deg;list-style:none}.dev[open]{padding:10px 12px}.dev p{margin:6px 0}
+.dev summary{cursor:pointer;font-weight:700}.dev label{display:flex;justify-content:space-between;gap:8px;padding:3px 0}.dev button{background:#000;color:#fff;border-radius:6px;padding:6px 9px;margin-top:6px}
+@media(min-width:600px){.cols3{--in:14px}.cols3 .nom:has(:checked) .br,.cols3.done .mine .br{--w:6px}.stage{grid-template-columns:repeat(var(--n),minmax(0,1fr))}}
+@media(min-width:760px){
+.hub{padding:0 24px 120px}.cats{grid-template-columns:repeat(12,1fr);gap:20px}
+.card{grid-column:span 3}.card.on{grid-column:span 6;min-height:520px}.card.on.wide{grid-column:1/-1}.lineup{height:320px;--w:256px}
+.stage{grid-template-columns:repeat(var(--n),minmax(0,1fr));min-height:clamp(256px,100dvh - 366px,400px)}
+.nom .name,.cols3 .name{font-size:clamp(20px,1.9vw,27px);font-variation-settings:'wdth' 370}
+.pct{font-size:clamp(70px,8vw,130px)}
+.win{grid-template-columns:1.5fr 1fr}.rank{display:flex;flex-direction:column;justify-content:center}
+.foot.two{grid-template-columns:2fr 1fr}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* δευτερεύουσα γραμματοσειρά: CF Asty στα μικρά κείμενα, Heading σε τίτλους, ποσοστά, κουμπιά */
+@font-face{font-family:Asty;src:url(../fonts/CFAsty-Medium.woff) format('woff');font-weight:500;font-display:swap}
+@font-face{font-family:Asty;src:url(../fonts/CFAsty-Bold.woff) format('woff');font-weight:700;font-display:swap}
+.asty :is(.nom .name,.tag,.bar .back,.bar .cnt,.card .no,.card .go,.card.off .row span,.rank b,.champ .lbl,.lockd h1,.share a,.share .apps button,.share .igo p,.share input){font-family:Asty,sans-serif;font-weight:700;letter-spacing:0}
+.asty :is(.bar .cnt,.card .no,.card.off .row span){font-weight:500}
+.asty .nom .name{text-transform:none;font-size:clamp(14px,4.1vw,21px);line-height:1.08;padding:7px 10px}
+.asty .cols3 .name{font-size:clamp(12.5px,3.35vw,21px);padding:6px;letter-spacing:-.015em}
+.asty :is(.bar .back,.bar .cnt){font-size:16px}.asty .tag{font-size:13px;padding:5px 8px;white-space:nowrap}.asty .cols3 .tag{font-size:12px;padding:5px 6px}
+.asty :is(.card .go,.card .no,.card.off .row span){font-size:15px}.asty .rank b{text-transform:none;font-size:19px}.asty .champ .lbl{font-size:17px}
+@media(min-width:600px){.asty .cols3 .name{padding:7px 10px;letter-spacing:0}}
+@media(min-width:760px){.asty :is(.nom .name,.cols3 .name){font-size:clamp(17px,1.5vw,21px)}}
+
+/* Σκάνδαλα: ολόκληρες φωτογραφίες σε κάθετες λωρίδες, η ταμπέλα μένει πάντα ολόκληρη */
+.strips picture{display:contents}
+.strips img{object-fit:cover;object-position:50% var(--y)}
+.stage.strips{grid-template-columns:repeat(var(--n),minmax(0,1fr));--in:8px}
+.strips .nom img,.champ.strips img{inset:0;translate:none;width:100%;height:100%}
+.lineup.strips{gap:6px;margin:auto 0 0;padding:0 0 14px;clip-path:none}
+.lineup.strips img,.lineup.strips img.mine{flex:1 1 0;width:0;min-width:0;height:100%;margin:0;transform:none;border-radius:8px}
+.card.on:hover .lineup.strips img,.card.on.live .lineup.strips img{transform:none}
+.strips .nom::after{inset:35% 0 0}
+@media(max-width:599px){.strips img{object-position:50% var(--yt)}
+.strips .name,.asty .strips .nom .name{writing-mode:vertical-rl;rotate:180deg;max-width:none;max-height:230px;padding:10px 6px;font-size:20px;line-height:1}
+.strips .pct{font-size:34px}}
+@media(min-width:600px){.stage.strips{--in:14px}}
+/* αντικείμενα που φαίνονται ολόκληρα */
+img.whole{object-fit:contain;object-position:50% 100%}
+.nom img.whole{width:92%;height:60%;bottom:34%}.champ img.whole{width:80%;height:66%;bottom:24%}
+.lineup img.whole{height:62%;margin-bottom:30px}
+/* Τούρτες: φαίνονται ολόκληρες, με το όνομα πάνω στη βάση */
+.cake .nom img{height:auto;width:min(100%,330px);bottom:auto;top:0}
+.champ.cake img{height:auto;width:min(96%,560px);bottom:22%}
+@media(min-width:600px){.cake .nom img{top:12%}}
+
+/* χρώμα: τα αρχικά χρώματα με δυνατό κοντράστ. pop: αντικείμενα και χαρακτήρες σε πλήρη ένταση */
+:root{--look:contrast(1.1) saturate(.86)}.pop,.cake .nom img,.lineup.col img{--look:contrast(1.06) saturate(1.04)}
+/* απαλή σκιά που σβήνει, για να διαβάζεται ο τίτλος πάνω από τα φωτεινά σημεία των shapes */
+.title .line,.card .head .line{text-shadow:0 0 .16em #0009,0 0 .5em #000a}
+/* κολλάζ στο «Όλες» */
+.lineup.col{display:block;height:auto;margin:auto -16px 0;clip-path:inset(0 5px 5px round 0 0 13px 13px)}
+.lineup.col img,.card.on:hover .lineup.col img,.card.on.live .lineup.col img{display:block;width:100%;height:auto;margin:0;transform:none}
+.card.on:hover .lineup.col img{transform:scale(1.025)}
+/* φωτογραφία που γεμίζει το κάδρο */
+.nom img.cover{width:100%;height:100%;object-fit:cover}
+.nom img{height:100%}.nom img.whole{width:88%;height:86%;bottom:5%;object-position:50% 50%}
+.nom::after{inset:68% 0 0}
+.nom .name,.cols3 .name,.asty :is(.nom .name,.cols3 .name){font-size:clamp(14px,1.2vw,17px);padding:5px 8px 6px;border-radius:6px}
+.stage{min-height:clamp(300px,100dvh - 388px,560px)}
+@media(max-width:599px){
+/* κινητό: μένει σταθερή μόνο η μπάρα, ο τίτλος φεύγει με το scroll και οι υποψήφιοι γεμίζουν την οθόνη */
+.cat .bar{position:sticky;top:var(--gap);z-index:5}
+/* το χρώμα της κατηγορίας γύρω από τη μπάρα: στο scroll το περιεχόμενο σταματά λίγο πριν από αυτήν */
+.cat .bar::after{content:'';position:absolute;z-index:-2;inset:calc(-1*var(--gap)) calc(-1*var(--gap)) calc(-1*var(--gap));background:var(--tone)}
+.stage:not(.strips){min-height:0;grid-auto-rows:clamp(230px,35dvh,310px)}
+.stage.n2{grid-auto-rows:clamp(360px,62dvh,540px)}
+.stage.n3{grid-template-columns:minmax(0,1fr);--in:14px}
+.stage.strips{min-height:370px}
+}
+.lineup:not(.col,.strips) img{object-fit:cover}
+@media(max-width:599px){.nom .name,.cols3 .name,.asty :is(.nom .name,.cols3 .name){font-size:12.5px;padding:4px 7px 5px}.strips .name,.asty .strips .nom .name{font-size:14px;padding:8px 4px}}
+/* ζευγάρια: ένα ταμπελάκι για κάθε άτομο */
+.names{display:flex;flex-direction:column;align-items:flex-start;gap:3px}.strips .names{display:block}
+.couples .names{flex-flow:row wrap;justify-content:space-between;gap:4px}
+.couples .name+.name{margin-left:auto}
+/* κανόνας: δίπλα δίπλα (Beef) = ονόματα στην ίδια ευθεία. Μπροστά-πίσω (First Dates) = ο μπροστινός κάτω αριστερά, ο πίσω ένα σκαλί πιο πάνω δεξιά */
+.couples:not(.depth) .names{flex-wrap:nowrap}
+.depth .names{flex-flow:column-reverse nowrap;align-items:flex-start}
+@media(max-width:599px){
+.stage.couples{grid-template-columns:minmax(0,1fr);--in:14px}
+.asty .couples .nom .name{font-size:12px}
+.couples .nom img{height:110%}
+}
+/* tablet: δύο ζευγάρια ανά σειρά, για να χωράνε τα ονόματα */
+@media(min-width:600px) and (max-width:1239px){.stage.couples{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:320px}}
+/* οπτική στοίχιση: ίσο κενό πάνω και κάτω από τα ίδια τα γράμματα, όχι από το κουτί της γραμμής (μετρημένο στο ύψος των κεφαλαίων) */
+.title .line:first-of-type{margin-top:.012em}
+:is(.title,.champ .txt) .line:last-of-type{margin-bottom:-.105em}
+.asty :is(.nom .name,.cols3 .name,.tag,.champ .lbl){line-height:1.08;padding:.54em .66em .22em}
+.asty .cols3 .tag{padding:.54em .5em .22em}
+.asty .card .go{line-height:1.08;padding:.58em .75em .26em}
+/* Instagram: βήμα 2, αφού αντιγραφεί το link */
+.share .igo{display:grid;gap:var(--gap)}.share .igo[hidden]{display:none}.share .igo p{font-size:15px;line-height:1.3}
+.share .igo a{display:grid;place-items:center;min-height:52px;border-radius:10px;background:var(--hi);color:#000;font-size:17px}
+@media(hover:hover){.share .igo a:hover{background:#fff}}
+.share .apps .more{grid-column:1/-1;min-height:48px}
+.foot.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+/* πολύ στενές οθόνες */
+@media(max-width:339px){.foot.two .btn{font-size:17px;padding-inline:6px;gap:6px}.couples:not(.depth) .names{flex-wrap:wrap}}
+/* κινητό: μόνο βελάκι και μικρότερος αριθμός, για να μένει μεγάλο το λογότυπο */
+@media(max-width:599px){.bar{grid-template-columns:minmax(44px,1fr) minmax(0,196px) minmax(44px,1fr)}.bar .back{min-width:44px}.bar .back span{display:none}.asty .bar .cnt,.bar .cnt{font-size:14px}}
+.nom .name{text-wrap:balance}
+/* κλειστή κατηγορία: κλειδαριά στη θέση του «Ψήφισε» και μπάρες πάνω στο κολάζ */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.card.ended .go{padding:7px 10px}.card.ended .go svg{display:block;width:17px;height:20px;fill:none;stroke:#000;stroke-width:2.8}
+.res{list-style:none;padding:0}
+.res li{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;row-gap:5px;align-items:end;font:600 14px/1.15 Asty,HN,sans-serif;color:#fff}
+.res .b{grid-column:1/-1;height:5px;border-radius:9px;background:linear-gradient(var(--tone),var(--tone)) 0 0/calc(var(--p)*1%) 100% no-repeat #ffffff2e;animation:bar .9s both cubic-bezier(.2,1,.3,1)}
+.res em{display:inline-block;font-style:normal;font-size:.8em;line-height:1.08;white-space:nowrap;background:var(--ink);color:#000;border-radius:5px;padding:.5em .55em .22em;vertical-align:.08em}
+.res li:first-child{font-size:18px;font-weight:700}.res li:first-child .b{height:9px}
+@keyframes bar{from{background-size:0 100%,auto}}
+.card .res{position:absolute!important;z-index:2!important;left:14px;right:14px;bottom:14px;display:grid;gap:10px;padding:13px 14px 14px;border-radius:12px;background:#000000a6;-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}
+.card.ended{min-height:500px}.card.ended .lineup{-webkit-mask:linear-gradient(#000 86%,#0000);mask:linear-gradient(#000 86%,#0000);clip-path:none}
+.card.ended .lineup.strips{padding-bottom:0}
+.card .no{text-shadow:0 0 6px #000,0 0 2px #000}
+@media(min-width:600px){.card.ended{min-height:590px}}
+.rank.res{padding:20px var(--in);display:flex;flex-direction:column;justify-content:center;gap:20px}
+.rank.res li{padding:0;border:0;font-size:18px;row-gap:8px}.rank.res li:first-child{font-size:24px}.rank.res .b{height:8px}.rank.res li:first-child .b{height:13px}.rank.res .v{font-weight:700}
+/* τέλος ψηφοφορίας: ίδια εικόνα με μετά την ψήφο, έγχρωμος μόνο ο νικητής */
+.tags{position:absolute;z-index:3;left:10px;top:10px;right:6px;display:flex;flex-wrap:wrap;gap:4px;pointer-events:none}
+.asty .tags .tag{font-size:13px;white-space:normal}@media(max-width:599px){.tags{left:7px;top:7px;gap:3px}.asty .tags .tag,.asty .cols3 .tags .tag{font-size:10.5px;border-radius:4px}}
+.tags .tag{margin:0}.stage:not(.done) .tags{display:none}
+.done .mine .tag.won{display:none}.done .winner .tag.won{display:block;background:var(--tone)}
+.over .nom:not(.winner) img,.lineup img.lost{filter:grayscale(1) contrast(1.1) brightness(.78)!important}
+.over .nom .fill{background:#8a8a8a}.over .winner .fill,.done.over .winner.mine .fill{background:var(--tone)}.done.over .mine:not(.winner) .fill{background:#8a8a8a}
+.done.over .winner .br{--w:6px;--l:30px;--bc:var(--tone);opacity:1}.done.over .mine:not(.winner) .br{--w:3px;--l:20px;--bc:var(--ink);opacity:.75}
+.done.over .winner .name{background:#fff}.over .tint{display:none}.done.over .mine:not(.winner) .name{background:var(--ink)}
+.over .nom:not(.winner) .pct{opacity:.72}.over .nom.mine:not(.winner) img{transform:none}
