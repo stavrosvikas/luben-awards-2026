@@ -150,7 +150,7 @@ function after(k) {
   return `<div class="foot two sticky"><a class="btn main" href="${url(nx)}" data-go>${nx ? 'Επόμενη κατηγορία' : 'Όλες οι κατηγορίες'}</a><button type="button" class="btn" data-share="${k.slug}">${SHARE_ICON}Στείλ’ το</button></div>`;
 }
 function send(slug) {
-  const k = CATEGORIES.find(x => x.slug === slug), link = new URL(url(k), location.href);
+  const k = CATEGORIES.find(x => x.slug === slug), link = new URL(url(k), location.href); link.searchParams.delete('test');
   share(k.title.join(' ') + ' | Luben Awards 2026', link.href);
 }
 

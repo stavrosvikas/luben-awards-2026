@@ -128,8 +128,8 @@ background:linear-gradient(var(--bc) 0 0) 0 0/var(--l) var(--w),linear-gradient(
 @media(hover:hover){.share .apps :is(a,button):hover{background:var(--ink);color:#000}.share .copy button:hover{background:#fff}}
 @media(min-width:600px){.share{margin:auto}}
 /* δοκιμαστική μπάρα */
-.dev{position:fixed;left:0;top:50%;translate:0 -50%;z-index:20;font:13px/1.3 system-ui;background:#fff;color:#000;border-radius:0 8px 8px 0;padding:8px 6px;max-width:270px;max-height:92dvh;overflow:auto}
-.dev:not([open]) summary{writing-mode:vertical-rl;rotate:180deg;list-style:none}.dev[open]{padding:10px 12px}.dev p{margin:6px 0}
+.dev{position:fixed;left:0;top:0;z-index:20;font:13px/1.3 system-ui;background:#fff;color:#000;border-radius:0 0 8px 0;max-width:270px;max-height:96dvh;overflow:auto}
+.dev:not([open]) summary{font-size:11px;line-height:1;padding:4px 8px 5px;list-style:none}.dev:not([open]) summary::-webkit-details-marker{display:none}.dev[open]{padding:10px 12px}.dev p{margin:6px 0}
 .dev summary{cursor:pointer;font-weight:700}.dev label{display:flex;justify-content:space-between;gap:8px;padding:3px 0}.dev button{background:#000;color:#fff;border-radius:6px;padding:6px 9px;margin-top:6px}
 @media(min-width:600px){.cols3{--in:14px}.cols3 .nom:has(:checked) .br,.cols3.done .mine .br{--w:6px}.stage{grid-template-columns:repeat(var(--n),minmax(0,1fr))}}
 @media(min-width:760px){
