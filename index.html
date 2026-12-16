@@ -6,6 +6,7 @@
 <title>Luben Awards 2026</title>
 <meta name="description" content="Ψήφισε στα Luben Awards 2026.">
 <link rel="canonical" href="https://luben.tv/luben-awards-2026/">
+<meta property="fb:app_id" content="136085756444361">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Luben">
 <meta property="og:locale" content="el_GR">
@@ -22,6 +23,16 @@
 <meta name="awards-api" content="api/">
 <link rel="preload" href="fonts/HeadingNow-VF.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="css/awards.css">
+<!-- Google Analytics, το ID όλου του luben.tv. Φορτώνει μόνο στο luben.tv, όχι σε localhost ή github.io -->
+<script>
+if (/(^|\.)luben\.tv$/.test(location.hostname)) {
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { dataLayer.push(arguments); }
+  gtag('js', new Date());
+  gtag('config', 'G-RBDE1VBYBN');
+  const g = document.createElement('script'); g.async = true; g.src = 'https://www.googletagmanager.com/gtag/js?id=G-RBDE1VBYBN'; document.head.append(g);
+}
+</script>
 </head>
 <body>
 <canvas id="back" class="gl" aria-hidden="true"></canvas>

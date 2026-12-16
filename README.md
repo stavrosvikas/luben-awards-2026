@@ -5,7 +5,7 @@ Mini site ψηφοφορίας για το `luben.tv/luben-awards-2026`. Σπύ�
 - **Demo για την ομάδα:** https://stavrosvikas.github.io/luben-awards-2026/demo/
 - **Κανονική σελίδα:** ο υπόλοιπος φάκελος. Χωρίς server δείχνει όλες τις κατηγορίες κλειδωμένες. Είναι σωστό: ό,τι δεν έχει ανοίξει ο server δεν φαίνεται.
 
-Δεν υπάρχουν πουθενά κωδικοί, κλειδιά ή συνδέσεις.
+Δεν υπάρχουν πουθενά κωδικοί ή κλειδιά. Τα μόνα ID είναι τα δημόσια του luben.tv (Google Analytics, Facebook App ID).
 
 ## Τι είναι έτοιμο και τι λείπει
 
@@ -22,7 +22,7 @@ Mini site ψηφοφορίας για το `luben.tv/luben-awards-2026`. Σπύ�
 2. Οι φάκελοι `demo/` και `mock/` και τα `js/demo.js`, `js/votes-demo.js` **δεν** χρειάζονται στο luben.tv.
 3. Η διεύθυνση του API ορίζεται στο `index.html`: `<meta name="awards-api" content="api/">`. Μπορεί να είναι και πλήρες URL, αρκεί να επιτρέπεται από CORS.
 4. Στατικά αρχεία με cache στο CDN. Τα αρχεία δεν έχουν αριθμό έκδοσης στο όνομα, οπότε μετά από αλλαγή θέλει purge.
-5. Το Google tag του luben.tv δεν έχει μπει. Μπαίνει στο `<head>` όταν ανέβει στο κανονικό domain.
+5. Το Google Analytics (`G-RBDE1VBYBN`) και το Facebook App ID (`136085756444361`) του luben.tv είναι ήδη στο `index.html`. Το Analytics φορτώνει μόνο στο `luben.tv`, οπότε δεν μετράνε οι δοκιμές. Το Google Tag Manager δεν έχει μπει επίτηδες, για να μη φορτώνει διαφημίσεις. Αν το luben.tv ζητά συγκατάθεση για cookies, πρέπει να καλύπτει και αυτή τη σελίδα.
 
 Κάθε ψηφοφορία έχει δικό της link: `luben.tv/luben-awards-2026/?k=scam`. Αυτό μπαίνει στα posts.
 
