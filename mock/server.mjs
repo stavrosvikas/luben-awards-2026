@@ -5,9 +5,9 @@ import { CATEGORIES } from '../js/config.js';
 const ROOT = fileURLToPath(new URL('..', import.meta.url)), PORT = +process.env.PORT || 8840;
 const TYPE = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.woff': 'font/woff', '.bin': 'application/octet-stream' };
 
-// πρόγραμμα: SLOT δευτερόλεπτα ανά κατηγορία, η μία μετά την άλλη. Στην πραγματικότητα έρχεται από τη βάση
-const SLOT = (+process.env.SLOT || 60) * 1000, T0 = Date.now();
-const plan = Object.fromEntries(CATEGORIES.map((k, i) => [k.slug, { opens: T0 + i * SLOT, closes: T0 + (i + 1) * SLOT, override: null }]));
+// πρόγραμμα: το πραγματικό από το js/config.js. Με SLOT=60 για γρήγορη δοκιμή: μία κατηγορία κάθε 60s, η μία μετά την άλλη
+const SLOT = +process.env.SLOT * 1000, T0 = Date.now();
+const plan = Object.fromEntries(CATEGORIES.map((k, i) => [k.slug, SLOT ? { opens: T0 + i * SLOT, closes: T0 + (i + 1) * SLOT, override: null } : { opens: Date.parse(k.opens), closes: Date.parse(k.closes), override: null }]));
 const votes = Object.fromEntries(CATEGORIES.map(k => [k.slug, k.nominees.map(() => 0)]));
 
 const status = (p, now = Date.now()) => p.override || (!p.opens || now < p.opens ? 'locked' : p.closes && now >= p.closes ? 'closed' : 'open');
@@ -26,4 +26,4 @@ createServer(async (req, res) => {
   }
   const p = normalize(decodeURIComponent(u.pathname)).replace(/^([/\\]|\.\.)+/, ''), f = join(ROOT, p.endsWith('/') || p.endsWith('\\') || !extname(p) ? join(p, 'index.html') : p);
   try { const d = await readFile(f); res.writeHead(200, { 'Content-Type': TYPE[extname(f)] || 'application/octet-stream' }); res.end(d); } catch { res.writeHead(404); res.end(); }
-}).listen(PORT, '127.0.0.1', () => console.log(`http://localhost:${PORT}  (κάθε κατηγορία ${SLOT / 1000}s)`));
+}).listen(PORT, '127.0.0.1', () => console.log(`http://localhost:${PORT}  (${SLOT ? `κάθε κατηγορία ${SLOT / 1000}s` : 'πραγματικό πρόγραμμα'})`));
