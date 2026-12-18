@@ -12,8 +12,8 @@ const o = (name, img) => ({ ...c(name, img), whole: true });
 const s = (name, img, y, yt) => ({ ...c(name, 's-' + img), tall: `img/nom/s-${img}-tall.webp`, y, yt });
 // look: 'strips' ολόκληρες φωτογραφίες σε λωρίδες, 'cake' τούρτες ολόκληρες. Χωρίς look: cutouts.
 // ΠΡΟΓΡΑΜΜΑ (ώρα Ελλάδας): μία νέα κατηγορία κάθε μέρα στις 10:00 από Δευτέρα 21/12/2026, με τη σειρά της λίστας.
-// Όλες μένουν ανοιχτές ως και την Τρίτη 5/1/2027 και κλείνουν μαζί στις 00:00 της 6/1. Ο server το διαβάζει από τη βάση, εδώ είναι για αναφορά και για τον δοκιμαστικό server.
-const FIRST_OPENS = Date.parse('2026-12-21T10:00:00+02:00'), ALL_CLOSE = '2027-01-06T00:00:00+02:00', DAY = 864e5;
+// Όλες μένουν ανοιχτές ως και την Τρίτη 5/1/2027 και κλείνουν μαζί ξημερώματα Τετάρτης 6/1 στις 05:00 (ώρα που δεν σκρολάρει κανείς). Ο server το διαβάζει από τη βάση, εδώ είναι για αναφορά και για τον δοκιμαστικό server.
+const FIRST_OPENS = Date.parse('2026-12-21T10:00:00+02:00'), ALL_CLOSE = '2027-01-06T05:00:00+02:00', DAY = 864e5;
 const iso = t => new Date(t + 2 * 36e5).toISOString().slice(0, 19) + '+02:00';
 const SCHEDULE = Array.from({ length: 10 }, (_, i) => ({ opens: iso(FIRST_OPENS + i * DAY), closes: ALL_CLOSE }));
 export const CATEGORIES = [
