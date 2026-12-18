@@ -119,6 +119,11 @@ INSERT INTO awards_category (slug, opens, closes, override) VALUES
 ### Περιεχόμενο στα social
 Για κάθε κατηγορία, την **προηγούμενη μέρα** από το `opens` (δηλαδή από 20/12 ως 29/12) προγραμματίζεται το post (1080x1080) και το story (1080x1920) με το link `?k=slug`. Το link ανοίγει από πριν, αλλά λέει ότι η κατηγορία είναι κλειδωμένη. Οι έτοιμες εικόνες είναι στον Σταύρο.
 
+### Προβολή μέσα στο luben.tv
+Το mini site προβάλλεται στην αρχική του luben.tv με δύο τρόπους:
+- **Hotkeys:** από το home control panel προστίθεται κατηγορία **Luben Awards 2026** στα hotkeys, με link στο `https://luben.tv/luben-awards-2026/`.
+- **Pinned post:** ένα post (άρθρο) για τα Luben Awards 2026 μπαίνει pinned στην κορυφή της αρχικής και οδηγεί στο mini site.
+
 ## Βάση
 
 Φτάνουν δύο πίνακες:
