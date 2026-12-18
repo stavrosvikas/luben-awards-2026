@@ -23,7 +23,9 @@
 <meta name="awards-api" content="api/">
 <link rel="icon" href="img/favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="preload" href="fonts/HeadingNow-VF.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/awards.css">
+<style>html{background:#000}body{margin:0}</style>
 <!-- Google Analytics, το ID όλου του luben.tv. Φορτώνει μόνο στο luben.tv, όχι σε localhost ή github.io -->
 <script>
 if (/(^|\.)luben\.tv$/.test(location.hostname)) {
@@ -36,9 +38,9 @@ if (/(^|\.)luben\.tv$/.test(location.hostname)) {
 </script>
 </head>
 <body>
-<canvas id="back" class="gl" aria-hidden="true"></canvas>
+<div id="root" lang="el"><canvas id="back" class="gl" aria-hidden="true"></canvas>
 <main id="app"></main>
-<canvas id="front" class="gl" aria-hidden="true"></canvas>
+<canvas id="front" class="gl" aria-hidden="true"></canvas></div>
 <noscript>Για να ψηφίσεις χρειάζεται JavaScript.</noscript>
 <script type="module" src="js/app.js"></script>
 </body>

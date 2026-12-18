@@ -14,7 +14,7 @@ const APPS = [
   ...(phone ? [] : [['Email', (u, t) => `mailto:?subject=${t}&body=${u}`]]),
 ];
 export function share(title, url) {
-  document.querySelector('.share')?.remove();
+  (window.__awards?.shadow || document).querySelector('.share')?.remove();
   const d = document.createElement('dialog'), u = encodeURIComponent(url), t = encodeURIComponent(title); d.className = 'share'; d.setAttribute('aria-label', 'Στείλ’ το');
   d.innerHTML = `<div class="box"><div class="hd"><h2></h2><button type="button" class="x" aria-label="Κλείσιμο"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="m2 2 14 14M16 2 2 16"/></svg></button></div>
     <div class="apps"><button type="button" class="ig">Instagram</button>${APPS.map(([n, f]) => `<a href="${f(u, t)}" ${/^https/.test(f(u, t)) ? 'target="_blank" rel="noopener"' : ''}>${n}</a>`).join('')}${navigator.share ? '<button type="button" class="more">Περισσότερα</button>' : ''}</div>
@@ -29,5 +29,5 @@ export function share(title, url) {
   };
   d.querySelector('.more')?.addEventListener('click', () => navigator.share({ title, text: title, url }).then(() => d.close(), () => {}));
   d.onclick = e => { if (e.target === d || e.target.closest('.x,.apps a,.igo a')) d.close(); };
-  d.onclose = () => d.remove(); document.body.append(d); d.showModal();
+  d.onclose = () => d.remove(); (window.__awards?.el || document.getElementById('root') || document.body).append(d); d.showModal();
 }

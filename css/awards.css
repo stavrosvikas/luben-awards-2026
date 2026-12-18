@@ -1,9 +1,12 @@
-@font-face{font-family:HN;src:url(../fonts/HeadingNow-VF.woff) format('woff');font-weight:100 1000;font-stretch:10% 1000%;font-display:block}
-:root{--ink:#D0D0D0;--tone:#D0D0D0;--hi:#FE0098;--gap:8px;--in:14px;/* --gap: ανάμεσα στα πλαίσια, --in: μέσα από κάθε άκρη, ίδιο αριστερά και κάτω */--r:14px;--pad:max(8px,env(safe-area-inset-left))}
+:host{all:initial;display:block}
+#root{isolation:isolate}
+.ads{display:contents}
+
+#root{--ink:#D0D0D0;--tone:#D0D0D0;--hi:#FE0098;--gap:8px;--in:14px;/* --gap: ανάμεσα στα πλαίσια, --in: μέσα από κάθε άκρη, ίδιο αριστερά και κάτω */--r:14px;--pad:max(8px,env(safe-area-inset-left))}
 *{box-sizing:border-box;margin:0}
-html{overflow-x:clip;background:#000;color:var(--ink);-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
-html.in{background:var(--tone)}
-body{font:500 17px/1.3 HN,sans-serif;font-variation-settings:'wdth' 400;min-height:100dvh;position:relative;overflow:clip}
+#root{overflow-x:clip;background:#000;color:var(--ink);-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+#root.in{background:var(--tone)}
+#root{font:500 17px/1.3 HN,sans-serif;font-variation-settings:'wdth' 400;min-height:calc(100dvh - var(--site-top,0px));position:relative;overflow:clip}
 a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 /* οι καμβάδες κυλάνε μαζί με τη σελίδα, αλλιώς στο κινητό τα shapes θα έμεναν ένα καρέ πίσω από τις κάρτες */
 .gl{position:absolute;left:0;top:0;width:100%;height:calc(100lvh + 320px);pointer-events:none;will-change:transform}
@@ -24,7 +27,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;backgroun
 
 /* αρχική */
 .hub{width:min(100%,1320px);margin:auto;padding:0 12px 80px}
-.hero{position:relative;min-height:min(100svh,880px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;padding:36px 4px}
+.hero{position:relative;min-height:min(calc(100svh - var(--site-top,0px)),880px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;padding:36px 4px}
 .logo{width:min(100%,1040px,118svh);position:relative;z-index:1}
 .logo svg{display:block;width:100%;height:auto;fill:var(--ink)}
 .hero .btn{position:relative;z-index:4;min-width:min(100%,330px);min-height:70px;font-size:29px;background:#FE0098}
@@ -52,14 +55,14 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;backgroun
 .card.off .row{display:flex;justify-content:space-between;align-items:flex-end}
 
 /* κατηγορία */
-.cat{width:min(100%,1280px);min-height:100dvh;margin:auto;padding:var(--gap);padding-bottom:max(var(--gap),env(safe-area-inset-bottom));display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto 1fr auto;gap:var(--gap)}
+.cat{width:min(100%,1280px);min-height:calc(100dvh - var(--site-top,0px));margin:auto;padding:var(--gap);padding-bottom:max(var(--gap),env(safe-area-inset-bottom));display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto 1fr auto;gap:var(--gap)}
 .bar{display:grid;column-gap:8px;/* το λογότυπο μικραίνει πρώτο, τα πλαϊνά κρατάνε πάντα τον χώρο τους */grid-template-columns:minmax(68px,1fr) minmax(0,clamp(196px,18vw,250px)) minmax(68px,1fr);align-items:center;padding:9px var(--in);font-size:19px}
 .bar .back{display:flex;align-items:center;gap:8px;min-height:48px;font-weight:760}.back svg{width:20px;height:18px;fill:none;stroke:currentColor;stroke-width:3}
 .bar .cnt{text-align:right;font-weight:300;font-size:22px}
 .mark{display:block;width:100%}.mark svg{display:block;width:100%;height:auto;fill:var(--ink)}
 .title{padding:var(--in);color:var(--ink);--fs:clamp(50px,10dvh,120px)}
 .title .line+.line{margin-top:.06em}
-.stage{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:var(--gap);padding:var(--gap);min-height:clamp(256px,100dvh - 366px,380px);border:0;min-width:0}
+.stage{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:var(--gap);padding:var(--gap);min-height:clamp(256px,calc(100dvh - var(--site-top,0px)) - 366px,380px);border:0;min-width:0}
 .nom{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-width:0;min-height:120px;border-radius:10px;cursor:pointer}
 .nom input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer;margin:0}
 .clip{position:absolute;inset:0;border-radius:10px;overflow:hidden}
@@ -93,7 +96,7 @@ background:linear-gradient(var(--bc) 0 0) 0 0/var(--l) var(--w),linear-gradient(
 .foot .btn{background:#000;color:#8d8d8d;position:relative;z-index:4}
 .foot .btn:not([disabled]){color:var(--ink)}.foot .btn.main:not([disabled]){background:var(--hi);color:#000}
 .foot .btn.main:not([disabled]):hover{background:#fff}
-.sticky{position:sticky;bottom:max(var(--gap),env(safe-area-inset-bottom));z-index:4}
+.sticky{position:sticky;bottom:calc(var(--site-bottom,0px) + max(var(--gap),env(safe-area-inset-bottom)));z-index:4}
 /* το κουμπί κρατάει πάντα το δικό του χρωματιστό κενό, ακόμη κι όταν κάθεται πάνω από περιεχόμενο στο scroll */
 .sticky::before{content:'';position:absolute;z-index:-1;inset:calc(-1*var(--gap)) calc(-1*var(--gap)) -40px;background:var(--tone)}
 /* νικητής */
@@ -135,7 +138,7 @@ background:linear-gradient(var(--bc) 0 0) 0 0/var(--l) var(--w),linear-gradient(
 @media(min-width:760px){
 .hub{padding:0 24px 120px}.cats{grid-template-columns:repeat(12,1fr);gap:20px}
 .card{grid-column:span 3}.card.on{grid-column:span 6;min-height:520px}.card.on.wide{grid-column:1/-1}.lineup{height:320px;--w:256px}
-.stage{grid-template-columns:repeat(var(--n),minmax(0,1fr));min-height:clamp(256px,100dvh - 366px,400px)}
+.stage{grid-template-columns:repeat(var(--n),minmax(0,1fr));min-height:clamp(256px,calc(100dvh - var(--site-top,0px)) - 366px,400px)}
 .nom .name,.cols3 .name{font-size:clamp(20px,1.9vw,27px);font-variation-settings:'wdth' 370}
 .pct{font-size:clamp(70px,8vw,130px)}
 .win{grid-template-columns:1.5fr 1fr}.rank{display:flex;flex-direction:column;justify-content:center}
@@ -144,8 +147,8 @@ background:linear-gradient(var(--bc) 0 0) 0 0/var(--l) var(--w),linear-gradient(
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 /* δευτερεύουσα γραμματοσειρά: CF Asty στα μικρά κείμενα, Heading σε τίτλους, ποσοστά, κουμπιά */
-@font-face{font-family:Asty;src:url(../fonts/CFAsty-Medium.woff) format('woff');font-weight:500;font-display:swap}
-@font-face{font-family:Asty;src:url(../fonts/CFAsty-Bold.woff) format('woff');font-weight:700;font-display:swap}
+
+
 .asty :is(.nom .name,.tag,.bar .back,.bar .cnt,.card .no,.card .go,.card.off .row span,.rank b,.champ .lbl,.lockd h1,.share a,.share .apps button,.share .igo p,.share input){font-family:Asty,sans-serif;font-weight:700;letter-spacing:0}
 .asty :is(.bar .cnt,.card .no,.card.off .row span){font-weight:500}
 .asty .nom .name{text-transform:none;font-size:clamp(14px,4.1vw,21px);line-height:1.08;padding:7px 10px}
@@ -178,7 +181,7 @@ img.whole{object-fit:contain;object-position:50% 100%}
 @media(min-width:600px){.cake .nom img{top:12%}}
 
 /* χρώμα: τα αρχικά χρώματα με δυνατό κοντράστ. pop: αντικείμενα και χαρακτήρες σε πλήρη ένταση */
-:root{--look:contrast(1.1) saturate(.86)}.pop,.cake .nom img,.lineup.col img{--look:contrast(1.06) saturate(1.04)}
+#root{--look:contrast(1.1) saturate(.86)}.pop,.cake .nom img,.lineup.col img{--look:contrast(1.06) saturate(1.04)}
 /* απαλή σκιά που σβήνει, για να διαβάζεται ο τίτλος πάνω από τα φωτεινά σημεία των shapes */
 .title .line,.card .head .line{text-shadow:0 0 .16em #0009,0 0 .5em #000a}
 /* κολλάζ στο «Όλες» */
@@ -190,12 +193,9 @@ img.whole{object-fit:contain;object-position:50% 100%}
 .nom img{height:100%}.nom img.whole{width:88%;height:86%;bottom:5%;object-position:50% 50%}
 .nom::after{inset:68% 0 0}
 .nom .name,.cols3 .name,.asty :is(.nom .name,.cols3 .name){font-size:clamp(14px,1.2vw,17px);padding:5px 8px 6px;border-radius:6px}
-.stage{min-height:clamp(300px,100dvh - 388px,560px)}
+.stage{min-height:clamp(300px,calc(100dvh - var(--site-top,0px)) - 388px,560px)}
 @media(max-width:599px){
-/* κινητό: μένει σταθερή μόνο η μπάρα, ο τίτλος φεύγει με το scroll και οι υποψήφιοι γεμίζουν την οθόνη */
-.cat .bar{position:sticky;top:var(--gap);z-index:5}
-/* το χρώμα της κατηγορίας γύρω από τη μπάρα: στο scroll το περιεχόμενο σταματά λίγο πριν από αυτήν */
-.cat .bar::after{content:'';position:absolute;z-index:-2;inset:calc(-1*var(--gap)) calc(-1*var(--gap)) calc(-1*var(--gap));background:var(--tone)}
+/* κινητό: ο τίτλος φεύγει με το scroll και οι υποψήφιοι γεμίζουν την οθόνη */
 .stage:not(.strips){min-height:0;grid-auto-rows:clamp(230px,35dvh,310px)}
 .stage.n2{grid-auto-rows:clamp(360px,62dvh,540px)}
 .stage.n3{grid-template-columns:minmax(0,1fr);--in:14px}
@@ -260,3 +260,9 @@ img.whole{object-fit:contain;object-position:50% 100%}
 .done.over .winner .br{--w:6px;--l:30px;--bc:var(--tone);opacity:1}.done.over .mine:not(.winner) .br{--w:3px;--l:20px;--bc:var(--ink);opacity:.75}
 .done.over .winner .name{background:#fff}.over .tint{display:none}.done.over .mine:not(.winner) .name{background:var(--ink)}
 .over .nom:not(.winner) .pct{opacity:.72}.over .nom.mine:not(.winner) img{transform:none}
+/* κινητό και tablet: η μπάρα με το «πίσω» μένει σταθερή πάνω. Στο luben.tv κάθεται κάτω από το σταθερό header του site (--site-top, 70px ως 1023px) */
+@media(max-width:1023px){
+.cat .bar{position:sticky;top:calc(var(--site-top,0px) + var(--gap));z-index:5}
+/* το χρώμα της κατηγορίας γύρω από τη μπάρα: στο scroll το περιεχόμενο σταματά λίγο πριν από αυτήν */
+.cat .bar::after{content:'';position:absolute;z-index:-2;inset:calc(-1*var(--gap)) calc(-1*var(--gap)) calc(-1*var(--gap));background:var(--tone)}
+}

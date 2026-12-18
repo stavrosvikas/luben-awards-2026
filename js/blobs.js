@@ -105,7 +105,7 @@ class Layer {
 let back, front, els = [], parts = [], dirty = true, ptr = [0, 0], cur = [0, 0], last = 0, clock = 0, lastY = 0, speed = 0;
 const PAD = 160;
 export function scan() {
-  els = [...document.querySelectorAll('.blob')].map((e, i) => ({ e, mask: e.closest('[data-mask]'), shape: e.dataset.shape, tone: e.dataset.tone, layer: e.dataset.layer || 'back', rot: (+e.dataset.rot || 0) * Math.PI / 180, seed: i * 1.37 + 1, born: performance.now() + i * 60 }));
+  els = [...(window.__awards?.shadow || document).querySelectorAll('.blob')].map((e, i) => ({ e, mask: e.closest('[data-mask]'), shape: e.dataset.shape, tone: e.dataset.tone, layer: e.dataset.layer || 'back', rot: (+e.dataset.rot || 0) * Math.PI / 180, seed: i * 1.37 + 1, born: performance.now() + i * 60 }));
   parts = []; dirty = true;
 }
 // έκρηξη από σφαίρες τη στιγμή της ψήφου
@@ -120,8 +120,10 @@ function frame(now) {
   const dt = Math.min(.05, (now - last) / 1000 || .016); last = now;
   if (still && !dirty) return;
   // όσο πιο γρήγορο το scroll, τόσο πιο ζωηρά κινούνται
-  const sy = scrollY, v = Math.min(2600, Math.abs(sy - lastY) / dt); lastY = sy; speed += (v - speed) * (v > speed ? .25 : .05);
+  const sy = window.__awards ? -back.c.parentElement.getBoundingClientRect().top : scrollY, v = Math.min(2600, Math.abs(sy - lastY) / dt); lastY = sy; speed += (v - speed) * (v > speed ? .25 : .05);
   if (!still) clock += dt * (1 + speed / 650);
+  // στο luben.tv ο καμβάς ξεκινά δεξιά από το πλαϊνό μενού (83px κλειστό, 240px ανοιχτό): οι θέσεις μετριούνται από την αριστερή άκρη του καμβά, όχι του παραθύρου
+  const ox = back.c.getBoundingClientRect().left;
   const off = PAD, shift = `translate3d(0,${sy - off}px,0)`, vh = innerHeight; back.c.style.transform = front.c.style.transform = shift;
   cur[0] += (ptr[0] - cur[0]) * .05; cur[1] += (ptr[1] - cur[1]) * .05;
   const A = [], B = [];
@@ -129,9 +131,9 @@ function frame(now) {
     const r = b.e.getBoundingClientRect(); if (!r.width || r.bottom < -400 || r.top > vh + 400) continue;
     const turn = still ? 0 : (r.top + r.height / 2 - vh / 2) / vh; // στρίβει καθώς η κάρτα περνάει από την οθόνη
     const g = still ? 1 : ease((now - b.born) / 900), depth = b.layer !== 'front' || 'ball' in b.e.dataset ? .4 : 1;
-    (b.layer === 'front' ? B : A).push({ ...b, grow: g, box: b.layer === 'back' && b.mask ? down(b.mask.getBoundingClientRect(), off) : null, peek: b.mask?.dataset.mask === 'card', cut: b.mask?.dataset.mask === 'card' ? 5 : 0, size: r.width * g, x: r.left + r.width / 2 + cur[0] * 26 * depth, y: off + r.top + r.height / 2 + cur[1] * 20 * depth + Math.sin(clock * .7 + b.seed) * r.width * .03, tx: cur[0] * .5 + turn * .9, ty: cur[1] * .4 + turn * .35, spin: turn * .75 });
+    (b.layer === 'front' ? B : A).push({ ...b, grow: g, box: b.layer === 'back' && b.mask ? down(b.mask.getBoundingClientRect(), off) : null, peek: b.mask?.dataset.mask === 'card', cut: b.mask?.dataset.mask === 'card' ? 5 : 0, size: r.width * g, x: r.left - ox + r.width / 2 + cur[0] * 26 * depth, y: off + r.top + r.height / 2 + cur[1] * 20 * depth + Math.sin(clock * .7 + b.seed) * r.width * .03, tx: cur[0] * .5 + turn * .9, ty: cur[1] * .4 + turn * .35, spin: turn * .75 });
   }
-  for (const p of parts) { p.vy += 1500 * dt; p.x += p.vx * dt; p.y += p.vy * dt; B.push({ ...p, y: p.y + off }); }
+  for (const p of parts) { p.vy += 1500 * dt; p.x += p.vx * dt; p.y += p.vy * dt; B.push({ ...p, x: p.x - ox, y: p.y + off }); }
   parts = parts.filter(p => p.y < innerHeight + 200);
   back.draw(A, clock); front.draw(B, clock); dirty = false;
 }

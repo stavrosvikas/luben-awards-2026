@@ -5,8 +5,11 @@ import { load, status as statusOf, myVote, cast, counts, percents } from './vote
 import { start, scan, burst } from './blobs.js';
 import { makeLogo, unfold } from './logo.js';
 
-const app = document.getElementById('app'), root = document.documentElement, $ = (s, e = app) => e.querySelector(s);
+const H = window.__awards?.shadow || document, app = H.getElementById('app'), root = H.getElementById('root') || document.documentElement, $ = (s, e = app) => e.querySelector(s);
+// on luben.tv the app sits below the site header: scroll to the top of the app, not of the page, and never down on the first load
+const toTop = () => { const t = root.getBoundingClientRect().top + scrollY; if (scrollY > t) scrollTo(0, t); };
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const U = s => s.replace(/([άέήόώΆΈΉΌΏ])([ιυ])/g, '$1$2\u0308').normalize('NFD').replace(/\u0301/g, '').normalize('NFC').toUpperCase();
 const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const status = k => statusOf(k.slug);
 const no = k => String(k.no).padStart(2, '0');
@@ -14,7 +17,7 @@ const url = k => { const u = new URL(location.href); u.hash = ''; u.searchParams
 const blob = (shape, tone, layer, css, rot = 0) => `<i class="blob" data-shape="${shape}" data-tone="${tone}" data-layer="${layer}" data-rot="${rot}" style="${css}"></i>`;
 // μπαλάκι με αυτόματη θέση (scatter.js), n = αριθμός που δίνει θέση και μέγεθος
 const ball = (n, tone, w, shape = 'ball') => blob(shape, tone, 'front', `width:calc(${w}*${(.8 + n * .37 % .55).toFixed(2)})`).replace('<i ', `<i data-ball="${n}" `);
-const lines = a => a.map((l, i) => `<span class="line up ${i % 2 ? 't' : 'h'}">${esc(l)}</span>`).join('');
+const lines = a => a.map((l, i) => `<span class="line up ${i % 2 ? 't' : 'h'}">${esc(U(l))}</span>`).join('');
 const LOCK = '<svg viewBox="0 0 22 26" aria-hidden="true"><rect x="2" y="11" width="18" height="13" rx="2"/><path d="M6 11V7a5 5 0 0 1 10 0v4"/></svg>';
 
 // κάθε γραμμή γεμίζει το πλάτος αλλάζοντας το πλάτος των ίδιων των γραμμάτων
@@ -79,7 +82,7 @@ async function hub() {
     cards.push(`<a class="card panel on ${c ? 'ended' : ''} ${shown.length % 2 && k === shown.at(-1) ? 'wide' : ''}" href="${url(k)}" data-go data-mask="card" style="--tone:${TONES[k.tone]}">
       <div class="top"><span class="no">${no(k)}</span><span class="go">${c ? `${LOCK}<span class="sr">Η ψηφοφορία έκλεισε</span>` : mine === null ? 'Ψήφισε' : 'Ψήφισες'}</span></div>
       <h2 class="head" data-fit style="--fs:clamp(50px,13vw,84px)">${lines(k.title)}</h2>
-      ${k.look !== 'strips' ? `<div class="lineup col"><img src="img/hub/${top >= 0 ? `win/${k.slug}-${top}` : k.slug}.webp" data-faces="${k.slug}" width="1500" height="1080" loading="lazy" decoding="async" alt="${c ? '' : esc(k.nominees.map(n => n.name).join(', '))}"></div>` : `<div class="lineup ${k.look || ''}" style="--n:${figs.length}">${figs.map(n => pic(n, top >= 0 ? (n.id === top ? '' : 'lost') : n.id === mine ? 'mine' : '', n.name)).join('')}</div>`}
+      ${k.look !== 'strips' ? `<div class="lineup col"><img src="${window.__awards?.base || ''}img/hub/${top >= 0 ? `win/${k.slug}-${top}` : k.slug}.webp" data-faces="${k.slug}" width="1500" height="1080" loading="lazy" decoding="async" alt="${c ? '' : esc(k.nominees.map(n => n.name).join(', '))}"></div>` : `<div class="lineup ${k.look || ''}" style="--n:${figs.length}">${figs.map(n => pic(n, top >= 0 ? (n.id === top ? '' : 'lost') : n.id === mine ? 'mine' : '', n.name)).join('')}</div>`}
       ${c ? `<ol class="res">${results(k, c, mine)}</ol>` : ''}${blob(k.shape, k.tone, 'back', 'width:min(124%,640px);left:50%;top:0;translate:-50% 0', k.no * 23)}${ball(k.no, k.hi, '46px')}</a>`);
   }
   app.innerHTML = `<div class="hub"><header class="hero"><h1 class="logo"></h1>
@@ -87,7 +90,7 @@ async function hub() {
     ${blob('worm', 'green', 'back', 'width:clamp(190px,30vw,400px);left:-7%;top:8%', 10)}${blob('web', 'pink', 'back', 'width:clamp(200px,32vw,430px);right:-9%;top:3%', -8)}
     ${blob('flower', 'lilac', 'back', 'width:clamp(190px,30vw,400px);left:-6%;bottom:3%', 20)}${blob('jack', 'orange', 'back', 'width:clamp(150px,23vw,310px);right:-2%;bottom:6%')}
     ${blob('ball', 'green', 'front', 'width:clamp(34px,4.6vw,64px);left:48%;top:7%')}${blob('ball', 'orange', 'front', 'width:clamp(26px,3.2vw,44px);left:30%;bottom:9%')}${blob('ribbon', 'peach', 'front', 'width:clamp(110px,15vw,210px);left:56%;bottom:12%', -14)}</header>
-    <section class="cats" id="cats" aria-label="Κατηγορίες">${cards.join('')}</section></div>`;
+    <div class="ads"><slot name="hub"></slot></div><section class="cats" id="cats" aria-label="Κατηγορίες">${cards.join('')}</section></div>`;
   unfold(makeLogo($('.logo')), true);
 }
 
@@ -105,7 +108,7 @@ async function category(k) {
   // κρυφό: ?k=slug&view=nikitis, ο νικητής μεγάλος για την τελική ανακοίνωση. Ανοίγει μόνο όταν έχει κλείσει η κατηγορία
   if (s === 'closed' && new URLSearchParams(location.search).get('view') === 'nikitis' && leader(await counts(k.slug, n)) >= 0) {
     const c = await counts(k.slug, n), w = k.nominees[leader(c)];
-    app.innerHTML = `<div class="cat">${bar(k)}${title}<div class="win"><section data-mask="base" class="champ panel ${k.look || ''}">${pic(w)}<div class="txt" data-fit><span class="lbl">Νικητής</span>${parts(w.name).map(t => `<span class="line h up">${esc(t)}</span>`).join('')}</div>
+    app.innerHTML = `<div class="cat">${bar(k)}${title}<div class="win"><section data-mask="base" class="champ panel ${k.look || ''}">${pic(w)}<div class="txt" data-fit><span class="lbl">Νικητής</span>${parts(w.name).map(t => `<span class="line h up">${esc(U(t))}</span>`).join('')}</div>
       ${blob(k.shape, k.tone, 'back', 'width:min(112%,620px);left:50%;top:50%;translate:-50% -50%', k.no * 23)}${ball(k.no, k.hi, '74px')}${ball(k.no + 14, k.hi, '110px', 'jack')}</section>
       <ol class="rank res panel">${results(k, c, myVote(k.slug))}</ol></div>${after(k)}</div>`;
     return;
@@ -114,7 +117,7 @@ async function category(k) {
   app.innerHTML = `<form class="cat">${bar(k)}${title}
     <div role="radiogroup" data-mask="base" class="stage panel cols${n === 3 ? 3 : 2} n${n} ${k.look || ''}" style="--cols:${n === 3 ? 3 : 2};--n:${n}" aria-label="Υποψήφιοι">
     ${k.nominees.map(x => `<label class="nom" data-id="${x.id}" style="--i:${x.id}"><span class="clip"><span class="fill"></span>${pic(x)}<span class="fill tint"></span></span><input type="radio" name="n" value="${x.id}"><i class="br"></i><span class="tags"><span class="tag won">Νικητής</span><span class="tag my">Η ψήφος σου</span></span>
-      <span class="txt"><span class="pct" aria-hidden="true"></span><span class="names">${(x.flip ? parts(x.name).reverse() : parts(x.name)).map(t => `<span class="name up">${esc(t)}</span>`).join(' ')}</span></span></label>`).join('')}
+      <span class="txt"><span class="pct" aria-hidden="true"></span><span class="names">${(x.flip ? parts(x.name).reverse() : parts(x.name)).map(t => `<span class="name up">${esc(U(t))}</span>`).join(' ')}</span></span></label>`).join('')}
     ${blob(k.shape, k.tone, 'back', `width:min(${n === 2 ? 118 : 104}%,640px);left:50%;top:46%;translate:-50% -50%`, k.no * 23)}${ball(k.no + 20, k.hi, 'clamp(38px,9vw,70px)')}${ball(k.no + 43, k.tone, 'clamp(24px,5.5vw,42px)')}</div>
     <div class="foot sticky"><button class="btn main" disabled>Διάλεξε υποψήφιο</button></div></form>`;
   const form = $('form'), stage = $('.stage'), btn = $('.main');
@@ -147,7 +150,7 @@ function reveal(k, mine, c, live) {
 }
 function after(k) {
   const rest = CATEGORIES.filter(x => x !== k && status(x) === 'open' && myVote(x.slug) === null), nx = rest.find(x => x.no > k.no) || rest[0];
-  return `<div class="foot two sticky"><a class="btn main" href="${url(nx)}" data-go>${nx ? 'Επόμενη κατηγορία' : 'Όλες οι κατηγορίες'}</a><button type="button" class="btn" data-share="${k.slug}">${SHARE_ICON}Στείλ’ το</button></div>`;
+  return `<div class="ads"><slot name="result"></slot></div><div class="foot two sticky"><a class="btn main" href="${url(nx)}" data-go>${nx ? 'Επόμενη κατηγορία' : 'Όλες οι κατηγορίες'}</a><button type="button" class="btn" data-share="${k.slug}">${SHARE_ICON}Στείλ’ το</button></div>`;
 }
 function send(slug) {
   const k = CATEGORIES.find(x => x.slug === slug), link = new URL(url(k), location.href);
@@ -157,16 +160,17 @@ function send(slug) {
 async function route(top = true) {
   shownState = seen();
   const k = CATEGORIES.find(x => x.slug === new URLSearchParams(location.search).get('k'));
-  await (k ? category(k) : hub()); const mark = $('.mark'); if (mark) { const L = makeLogo(mark, { small: true }); if (top) unfold(L); } fitAll(); if (top) scrollTo(0, 0); scan(); mid.disconnect(); app.querySelectorAll('.card.on').forEach(c => mid.observe(c));
+  await (k ? category(k) : hub()); const mark = $('.mark'); if (mark) { const L = makeLogo(mark, { small: true }); if (top) unfold(L); } fitAll(); if (top) toTop(); scan(); mid.disconnect(); app.querySelectorAll('.card.on').forEach(c => mid.observe(c));
 }
-document.addEventListener('click', e => {
-  if (e.target.closest('[data-cats]')) return document.getElementById('cats').scrollIntoView({ behavior: still ? 'auto' : 'smooth' });
+H.addEventListener('click', e => {
+  if (e.target.closest('[data-cats]')) return H.getElementById('cats').scrollIntoView({ behavior: still ? 'auto' : 'smooth' });
   const s = e.target.closest('[data-share]'); if (s) return send(s.dataset.share);
   const a = e.target.closest('a[data-go]'); if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
   e.preventDefault(); history.pushState(null, '', a.getAttribute('href')); route();
 });
-addEventListener('popstate', () => { document.querySelector('.share')?.close(); route(); });
-let rw = innerWidth; addEventListener('resize', () => { if (innerWidth !== rw) { rw = innerWidth; fitAll(); } });
+addEventListener('popstate', () => { H.querySelector('.share')?.close(); route(); });
+// ξαναστήνουμε όταν αλλάζει το πλάτος της σελίδας, και όχι μόνο του παραθύρου: στο luben.tv το πλαϊνό μενού ανοίγει και στενεύει τη σελίδα χωρίς resize
+let rw = 0; new ResizeObserver(() => { const w = app.clientWidth; if (w && w !== rw) { const first = !rw; rw = w; if (!first) fitAll(); } }).observe(app);
 
 // άνοιξε ή έκλεισε κάποια κατηγορία όσο η σελίδα ήταν ανοιχτή; Ξαναζωγραφίζουμε μόνο αν άλλαξε κάτι που φαίνεται τώρα
 const seen = () => { const k = new URLSearchParams(location.search).get('k'); return CATEGORIES.filter(x => !k || x.slug === k).map(status).join(); };
@@ -177,5 +181,5 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) sync
 addEventListener('awards:refresh', () => route(false));
 history.scrollRestoration = 'manual';
 root.classList.add('asty');
-start(document.getElementById('back'), document.getElementById('front'));
+start(H.getElementById('back'), H.getElementById('front'));
 document.fonts.load("500 20px HN", 'Αa').catch(() => {}).then(load).then(() => route());
